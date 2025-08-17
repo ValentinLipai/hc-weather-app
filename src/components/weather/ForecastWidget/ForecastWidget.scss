@@ -1,0 +1,232 @@
+@use '../../../styles/mixins' as *;
+
+.forecast-widget {
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  color: var(--color-text-primary);
+  
+  // Empty state
+  &--empty {
+    .forecast-widget__empty {
+      @include flex-center;
+      @include flex-column;
+      gap: var(--spacing-md);
+      min-height: 200px;
+      text-align: center;
+      
+      h3 {
+        color: var(--color-text-primary);
+        margin: 0;
+      }
+      
+      p {
+        color: var(--color-text-secondary);
+        margin: 0;
+      }
+    }
+  }
+  
+  // Header
+  &__header {
+    margin-bottom: var(--spacing-lg);
+    
+    @include media(tablet) {
+      margin-bottom: var(--spacing-xl);
+    }
+  }
+  
+  &__title {
+    color: var(--color-text-primary);
+    margin: 0;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    
+    @include media(tablet) {
+      font-size: var(--font-size-2xl);
+    }
+  }
+  
+  // Content - теперь в виде сетки колонок
+  &__content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-sm);
+    
+    @include media(tablet) {
+      grid-template-columns: repeat(5, 1fr);
+      gap: var(--spacing-md);
+    }
+    
+    @include media(desktop) {
+      grid-template-columns: repeat(5, 1fr);
+      gap: var(--spacing-lg);
+    }
+  }
+  
+  // Day item - компактный для колонок
+  &__day {
+    padding: var(--spacing-sm);
+    border-radius: var(--radius-md);
+    background-color: var(--color-background-secondary);
+    border: 1px solid var(--color-border-light);
+    transition: all var(--transition-fast);
+    text-align: center;
+
+  
+    &:last-child:nth-child(odd) {
+      grid-column: span 2;
+
+      @include media(tablet, desktop) {
+        grid-column: span 1;
+      }
+    }
+    
+    &--clickable {
+      cursor: pointer;
+      
+      &:hover {
+        background-color: var(--color-background-tertiary);
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-sm);
+      }
+      
+      &:active {
+        transform: translateY(0);
+      }
+    }
+    
+    @include media(tablet) {
+      padding: var(--spacing-md);
+    }
+  }
+  
+  // Day header - вертикальное расположение
+  &__day-header {
+    @include flex-column;
+    gap: var(--spacing-xs);
+    margin-bottom: var(--spacing-sm);
+    text-align: center;
+    
+    @include media(tablet) {
+      margin-bottom: var(--spacing-md);
+    }
+  }
+  
+  &__day-name {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-sm);
+    
+    @include media(tablet) {
+      font-size: var(--font-size-base);
+    }
+  }
+  
+  &__day-date {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-xs);
+    
+    @include media(tablet) {
+      font-size: var(--font-size-sm);
+    }
+  }
+  
+  // Day weather - вертикальное расположение
+  &__day-weather {
+    @include flex-column;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-sm);
+    align-items: center;
+    
+    @include media(tablet) {
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-md);
+    }
+  }
+  
+  &__day-icon {
+    flex-shrink: 0;
+  }
+  
+  &__day-info {
+    @include flex-column;
+    gap: var(--spacing-xs);
+    align-items: center;
+    width: 100%;
+    
+    @include media(tablet) {
+      gap: var(--spacing-sm);
+    }
+  }
+  
+  &__day-description {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-xs);
+    text-align: center;
+    line-height: 1.2;
+    
+    @include media(tablet) {
+      font-size: var(--font-size-sm);
+    }
+  }
+  
+  &__day-temperatures {
+    @include flex-column;
+    gap: var(--spacing-xs);
+    align-items: center;
+    
+    @include media(tablet) {
+      gap: var(--spacing-sm);
+    }
+  }
+  
+  &__day-high {
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-sm);
+    
+    @include media(tablet) {
+      font-size: var(--font-size-base);
+    }
+  }
+  
+  &__day-low {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-xs);
+    
+    @include media(tablet) {
+      font-size: var(--font-size-sm);
+    }
+  }
+  
+  // Precipitation
+  &__day-precipitation {
+    @include flex-column;
+    gap: var(--spacing-xs);
+    padding-top: var(--spacing-sm);
+    border-top: 1px solid var(--color-border);
+    align-items: center;
+    
+    @include media(tablet) {
+      padding-top: var(--spacing-md);
+    }
+  }
+  
+  &__day-precipitation-label {
+    color: var(--color-text-tertiary);
+    font-size: var(--font-size-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  &__day-precipitation-value {
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-medium);
+    font-size: var(--font-size-xs);
+    
+    @include media(tablet) {
+      font-size: var(--font-size-sm);
+    }
+  }
+}

@@ -1,0 +1,111 @@
+@use '../../../styles/mixins' as *;
+
+.search-bar {
+  position: relative;
+  max-width: 400px;
+  
+  &--full-width {
+    max-width: none;
+  }
+  
+  // Input wrapper
+  &__input-wrapper {
+    position: relative;
+  }
+  
+  // Results dropdown
+  &__results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: var(--z-dropdown);
+    margin-top: var(--spacing-xs);
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    max-height: 300px;
+    overflow: hidden;
+    @include fade-in;
+  }
+  
+  // Loading state
+  &__loading {
+    @include flex-center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-lg);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+  }
+  
+  // Results list
+  &__results-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 300px;
+    overflow-y: auto;
+    @include hide-scrollbar;
+  }
+  
+  // Result item
+  &__result-item {
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+    
+    &:hover,
+    &--highlighted {
+      background-color: var(--color-background-secondary);
+    }
+    
+    &:first-child {
+      border-top-left-radius: var(--radius-md);
+      border-top-right-radius: var(--radius-md);
+    }
+    
+    &:last-child {
+      border-bottom-left-radius: var(--radius-md);
+      border-bottom-right-radius: var(--radius-md);
+    }
+  }
+  
+  // Result content
+  &__result-content {
+    padding: var(--spacing-md);
+    border-bottom: 1px solid var(--color-border-light);
+    
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+  
+  // Result name
+  &__result-name {
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-xs);
+    @include text-ellipsis;
+  }
+  
+  // Result population
+  &__result-population {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+  }
+}
+
+// Responsive adjustments
+@include media(tablet) {
+  .search-bar {
+    max-width: 500px;
+    
+    &__results {
+      max-height: 400px;
+    }
+    
+    &__results-list {
+      max-height: 400px;
+    }
+  }
+} 

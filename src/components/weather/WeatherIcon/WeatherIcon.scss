@@ -1,0 +1,162 @@
+@use '../../../styles/mixins' as *;
+
+.weather-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-primary);
+  
+  // Size variants
+  &--sm {
+    width: 24px;
+    height: 24px;
+    
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+  
+  &--md {
+    width: 32px;
+    height: 32px;
+    
+    svg {
+      width: 28px;
+      height: 28px;
+    }
+  }
+  
+  &--lg {
+    width: 48px;
+    height: 48px;
+    
+    svg {
+      width: 40px;
+      height: 40px;
+    }
+  }
+  
+  &--xl {
+    width: 64px;
+    height: 64px;
+    
+    svg {
+      width: 56px;
+      height: 56px;
+    }
+  }
+  
+  // Category colors - using new palette
+  &--clear {
+    color: var(--color-rose-bonbon);
+  }
+  
+  &--cloudy {
+    color: var(--color-savoy-blue);
+  }
+  
+  &--rainy {
+    color: var(--color-yale-blue);
+  }
+  
+  &--snowy {
+    color: var(--color-text-secondary);
+  }
+  
+  &--stormy {
+    color: var(--color-midnight-green);
+  }
+  
+  &--foggy {
+    color: var(--color-text-tertiary);
+  }
+  
+  // Animation for certain weather types - minimal
+  &--rainy svg {
+    animation: rain 2s ease-in-out infinite;
+  }
+  
+  &--snowy svg {
+    animation: snow 3s ease-in-out infinite;
+  }
+  
+  &--stormy svg {
+    animation: lightning 1.5s ease-in-out infinite;
+  }
+}
+
+// Weather animations - minimal
+@keyframes rain {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(1px);
+  }
+}
+
+@keyframes snow {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(2px) rotate(180deg);
+  }
+}
+
+@keyframes lightning {
+  0%, 90%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  95% {
+    opacity: 0.9;
+    transform: scale(1.05);
+  }
+}
+
+// Responsive adjustments
+@include media(tablet) {
+  .weather-icon {
+    &--sm {
+      width: 28px;
+      height: 28px;
+      
+      svg {
+        width: 24px;
+        height: 24px;
+      }
+    }
+    
+    &--md {
+      width: 36px;
+      height: 36px;
+      
+      svg {
+        width: 32px;
+        height: 32px;
+      }
+    }
+    
+    &--lg {
+      width: 56px;
+      height: 56px;
+      
+      svg {
+        width: 48px;
+        height: 48px;
+      }
+    }
+    
+    &--xl {
+      width: 80px;
+      height: 80px;
+      
+      svg {
+        width: 72px;
+        height: 72px;
+      }
+    }
+  }
+} 

@@ -1,0 +1,32 @@
+@use './styles/variables';
+@use './styles/mixins';
+
+.app {
+  min-height: 100vh;
+  background-color: var(--color-background);
+  
+  // Weather-based background colors - minimal and clean
+  &[data-weather="clear"] {
+    background-color: var(--color-background);
+  }
+  
+  &[data-weather="cloudy"] {
+    background-color: var(--color-background-secondary);
+  }
+  
+  &[data-weather="rainy"] {
+    background-color: var(--color-background-secondary);
+  }
+  
+  &[data-weather="snowy"] {
+    background-color: var(--color-background);
+  }
+  
+  &[data-weather="stormy"] {
+    background-color: var(--color-background-tertiary);
+  }
+  
+  &[data-weather="foggy"] {
+    background-color: var(--color-background-secondary);
+  }
+} 

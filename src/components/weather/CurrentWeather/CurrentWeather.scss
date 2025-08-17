@@ -1,0 +1,183 @@
+@use '../../../styles/mixins' as *;
+
+.current-weather {
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  color: var(--color-text-primary);
+  
+  // Loading state
+  &--loading {
+    .current-weather__loading {
+      @include flex-center;
+      @include flex-column;
+      gap: var(--spacing-lg);
+      min-height: 200px;
+      
+      p {
+        color: var(--color-text-secondary);
+        margin: 0;
+        font-size: var(--font-size-lg);
+      }
+    }
+  }
+  
+  // Error state
+  &--error {
+    .current-weather__error {
+      @include flex-center;
+      @include flex-column;
+      gap: var(--spacing-md);
+      min-height: 200px;
+      text-align: center;
+      
+      h3 {
+        color: var(--color-text-primary);
+        margin: 0;
+      }
+      
+      p {
+        color: var(--color-text-secondary);
+        margin: 0;
+      }
+    }
+  }
+  
+  // Header
+  &__header {
+    @include flex-between;
+    margin-bottom: var(--spacing-lg);
+    
+    @include media(tablet) {
+      margin-bottom: var(--spacing-xl);
+    }
+  }
+  
+  &__location {
+    color: var(--color-text-primary);
+    margin: 0;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    
+    @include media(tablet) {
+      font-size: var(--font-size-2xl);
+    }
+  }
+  
+  &__time {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    
+    @include media(tablet) {
+      font-size: var(--font-size-base);
+    }
+  }
+  
+  // Main content
+  &__main {
+    @include flex-center;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+    
+    @include media(tablet) {
+      gap: var(--spacing-xl);
+      margin-bottom: var(--spacing-2xl);
+    }
+  }
+  
+  &__icon {
+    flex-shrink: 0;
+  }
+  
+  &__info {
+    @include flex-column;
+    gap: var(--spacing-sm);
+    text-align: center;
+    
+    @include media(tablet) {
+      text-align: left;
+    }
+  }
+  
+  &__temperature {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+    
+    @include media(tablet) {
+      font-size: var(--font-size-4xl);
+    }
+  }
+  
+  &__description {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    
+    @include media(tablet) {
+      font-size: var(--font-size-xl);
+    }
+  }
+  
+  &__feels-like {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-tertiary);
+    
+    @include media(tablet) {
+      font-size: var(--font-size-base);
+    }
+  }
+  
+  // Details
+  &__details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: var(--spacing-md);
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid var(--color-border);
+    
+    @include media(tablet) {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--spacing-lg);
+    }
+  }
+  
+  &__detail {
+    @include flex-column;
+    gap: var(--spacing-xs);
+    text-align: center;
+    
+    @include media(tablet) {
+      text-align: left;
+    }
+  }
+  
+  &__detail-label {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    
+    @include media(tablet) {
+      font-size: var(--font-size-sm);
+    }
+  }
+  
+  &__detail-value {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+    
+    @include media(tablet) {
+      font-size: var(--font-size-lg);
+    }
+  }
+}
+
+// Responsive adjustments
+@include media(tablet) {
+  .current-weather {
+    &__main {
+      justify-content: flex-start;
+    }
+  }
+} 
