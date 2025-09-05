@@ -12,7 +12,7 @@ export interface SearchBarProps {
   results: SearchResult[];
   isLoading?: boolean;
   showResults?: boolean;
-  onSelect: (latitude: number, longitude: number) => void;
+  onSelect: (result: SearchResult) => void;
   placeholder?: string;
   fullWidth?: boolean;
 }
@@ -61,7 +61,7 @@ const SearchBar: React.FC<SearchBarProps> = ({
           event.preventDefault();
           if (highlightedIndex >= 0 && highlightedIndex < results.length) {
             const result = results[highlightedIndex];
-            onSelect(result.latitude, result.longitude);
+            onSelect(result);
           }
           break;
         case 'Escape':
@@ -108,7 +108,7 @@ const SearchBar: React.FC<SearchBarProps> = ({
   };
 
   const handleResultClick = (result: SearchResult) => {
-    onSelect(result.latitude, result.longitude);
+    onSelect(result);
   };
 
   const formatLocationName = (result: SearchResult): string => {
